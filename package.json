@@ -1,0 +1,12 @@
+{
+  "name": "roleta-prototipo",
+  "version": "1.0.0",
+  "description": "Roleta interativa em HTML5, CSS e JS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

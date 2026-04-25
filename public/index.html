@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eucerin — Roleta de Produtos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Canvas de partículas de fundo -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Orbs de luz -->
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+  <div class="orb orb-c" aria-hidden="true"></div>
+
+  <!-- ======================== CONTEÚDO ======================== -->
+  <div class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-logo">
+        <span class="logo-text">Eucerin</span><span class="logo-reg">®</span>
+      </div>
+      <div class="header-divider"></div>
+      <p class="header-claim">Skincare Science &amp; Beauty</p>
+    </header>
+
+    <!-- HERO -->
+    <main class="main">
+
+      <!-- Coluna esquerda: texto + badge -->
+      <div class="side-left">
+        <div class="badge-float">
+          <span class="badge-icon">✦</span>
+          <span class="badge-label">Linha Corporal</span>
+        </div>
+        <h1 class="hero-title">
+          Qual produto<br>
+          <em>foi feito<br>para você?</em>
+        </h1>
+        <p class="hero-desc">
+          Gire a roleta e descubra o tratamento Eucerin ideal para a sua pele.
+        </p>
+        <div class="hero-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- Centro: roleta -->
+      <div class="wheel-area">
+        <div class="wheel-ring wheel-ring-3" aria-hidden="true"></div>
+        <div class="wheel-ring wheel-ring-2" aria-hidden="true"></div>
+        <div class="wheel-ring wheel-ring-1" aria-hidden="true"></div>
+        <div class="wheel-wrapper">
+          <div class="pointer" aria-hidden="true"></div>
+          <canvas id="roleta" width="800" height="800"></canvas>
+        </div>
+      </div>
+
+      <!-- Coluna direita: botão + resultado -->
+      <div class="side-right">
+        <button id="btn-girar" class="btn-girar">
+          <span class="btn-inner">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 3a9 9 0 1 1-6.36 2.64" stroke-linecap="round"/>
+              <polyline points="3 3 3 8 8 8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Girar
+          </span>
+          <span class="btn-shimmer" aria-hidden="true"></span>
+        </button>
+
+        <div id="resultado" class="resultado" aria-live="polite">
+          <span class="resultado-label">Seu produto</span>
+          <span class="resultado-nome"></span>
+          <span class="resultado-line"></span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span>Dermatologicamente testado</span>
+      <span class="footer-dot">✦</span>
+      <span>Eucerin<sup>®</sup> Brasil</span>
+    </footer>
+
+  </div><!-- /page -->
+
+  <!-- POPUP PRÊMIO -->
+  <div id="popup-overlay" class="popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popup-titulo">
+    <div class="popup-card">
+      <button class="popup-close" id="popup-fechar" aria-label="Fechar">✕</button>
+      <div class="popup-deco" aria-hidden="true">✦</div>
+      <p class="popup-label">Parabéns! Você ganhou</p>
+      <h2 class="popup-nome" id="popup-titulo"></h2>
+      <p class="popup-sub">Produto Eucerin selecionado especialmente para você.</p>
+      <button class="popup-btn" id="popup-girar-novo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16">
+          <path d="M12 3a9 9 0 1 1-6.36 2.64" stroke-linecap="round"/>
+          <polyline points="3 3 3 8 8 8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Girar de Novo
+      </button>
+    </div>
+  </div>
+
+  <script src="js/roleta.js"></script>
+</body>
+</html>
